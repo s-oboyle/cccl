@@ -114,6 +114,13 @@ _CCCL_BEGIN_NAMESPACE_CUDA_STD
 }
 #endif // _LIBCUDACXX_HAS_NVBF16()
 
+#if _CCCL_HAS_FLOAT128()
+[[nodiscard]] _CCCL_HOST_DEVICE_API inline __float128 hypot(__float128 __x, __float128 __y) noexcept
+{
+  NV_IF_ELSE_TARGET(NV_IS_DEVICE, (return ::__nv_fp128_hypot(__x, __y);), (return ::hypotf128(__x, __y);))
+}
+#endif // _CCCL_HAS_FLOAT128()
+
 template <class _A1, class _A2, enable_if_t<is_arithmetic_v<_A1> && is_arithmetic_v<_A2>, int> = 0>
 [[nodiscard]] _CCCL_HOST_DEVICE_API inline __promote_t<_A1, _A2> hypot(_A1 __x, _A2 __y) noexcept
 {

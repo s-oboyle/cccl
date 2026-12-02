@@ -111,6 +111,15 @@ fma(__nv_bfloat16 __x, __nv_bfloat16 __y, __nv_bfloat16 __z) noexcept
 }
 #endif // _LIBCUDACXX_HAS_NVBF16()
 
+#if _CCCL_HAS_FLOAT128()
+// The device has no __builtin_fmaf128, use the CUDA __float128 intrinsic there.
+[[nodiscard]] _CCCL_HOST_DEVICE_API inline __float128 fma(__float128 __x, __float128 __y, __float128 __z) noexcept
+{
+  NV_IF_ELSE_TARGET(
+    NV_IS_DEVICE, (return ::__nv_fp128_fma(__x, __y, __z);), (return __builtin_fmaf128(__x, __y, __z);))
+}
+#endif // _CCCL_HAS_FLOAT128()
+
 template <class _A1,
           class _A2,
           class _A3,
