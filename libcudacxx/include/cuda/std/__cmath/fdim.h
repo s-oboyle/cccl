@@ -26,6 +26,8 @@
 #include <cuda/std/__host_stdlib/math.h>
 #include <cuda/std/__type_traits/is_integral.h>
 
+#include <nv/target>
+
 #include <cuda/std/__cccl/prologue.h>
 
 _CCCL_BEGIN_NAMESPACE_CUDA_STD
@@ -104,6 +106,13 @@ _CCCL_BEGIN_NAMESPACE_CUDA_STD
   return ::__float2bfloat16(::cuda::std::fdim(::__bfloat162float(__x), ::__bfloat162float(__y)));
 }
 #endif // _LIBCUDACXX_HAS_NVBF16()
+
+#if _CCCL_HAS_FLOAT128()
+[[nodiscard]] _CCCL_HOST_DEVICE_API inline __float128 fdim(__float128 __x, __float128 __y) noexcept
+{
+  NV_IF_ELSE_TARGET(NV_IS_DEVICE, (return ::__nv_fp128_fdim(__x, __y);), (return ::fdimf128(__x, __y);))
+}
+#endif // _CCCL_HAS_FLOAT128()
 
 _CCCL_TEMPLATE(class _Tp)
 _CCCL_REQUIRES(is_integral_v<_Tp>)

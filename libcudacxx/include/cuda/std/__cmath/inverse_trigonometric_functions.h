@@ -109,6 +109,13 @@ _CCCL_BEGIN_NAMESPACE_CUDA_STD
 }
 #endif // _LIBCUDACXX_HAS_NVBF16()
 
+#if _CCCL_HAS_FLOAT128()
+[[nodiscard]] _CCCL_HOST_DEVICE_API inline __float128 acos(__float128 __x) noexcept
+{
+  NV_IF_ELSE_TARGET(NV_IS_DEVICE, (return ::__nv_fp128_acos(__x);), (return ::acosf128(__x);))
+}
+#endif // _CCCL_HAS_FLOAT128()
+
 template <class _Integer, enable_if_t<is_integral_v<_Integer>, int> = 0>
 [[nodiscard]] _CCCL_HOST_DEVICE_API inline double acos(_Integer __x) noexcept
 {
@@ -190,6 +197,13 @@ template <class _Integer, enable_if_t<is_integral_v<_Integer>, int> = 0>
 }
 #endif // _LIBCUDACXX_HAS_NVBF16()
 
+#if _CCCL_HAS_FLOAT128()
+[[nodiscard]] _CCCL_HOST_DEVICE_API inline __float128 asin(__float128 __x) noexcept
+{
+  NV_IF_ELSE_TARGET(NV_IS_DEVICE, (return ::__nv_fp128_asin(__x);), (return ::asinf128(__x);))
+}
+#endif // _CCCL_HAS_FLOAT128()
+
 template <class _Integer, enable_if_t<is_integral_v<_Integer>, int> = 0>
 [[nodiscard]] _CCCL_HOST_DEVICE_API inline double asin(_Integer __x) noexcept
 {
@@ -270,6 +284,13 @@ template <class _Integer, enable_if_t<is_integral_v<_Integer>, int> = 0>
   return __float2bfloat16(::cuda::std::atanf(__bfloat162float(__x)));
 }
 #endif // _LIBCUDACXX_HAS_NVBF16()
+
+#if _CCCL_HAS_FLOAT128()
+[[nodiscard]] _CCCL_HOST_DEVICE_API inline __float128 atan(__float128 __x) noexcept
+{
+  NV_IF_ELSE_TARGET(NV_IS_DEVICE, (return ::__nv_fp128_atan(__x);), (return ::atanf128(__x);))
+}
+#endif // _CCCL_HAS_FLOAT128()
 
 template <class _Integer, enable_if_t<is_integral_v<_Integer>, int> = 0>
 [[nodiscard]] _CCCL_HOST_DEVICE_API inline double atan(_Integer __x) noexcept
